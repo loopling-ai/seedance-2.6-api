@@ -14,6 +14,9 @@ Kinds:
   line      model=id [rate=with_video]   One sentence: the model's pay-as-you-go price per second
                                      (with_video: of a clip made with a reference video).
   clip5     model=id                 One sentence: what a 5-second clip costs, by resolution.
+  clip      model=id seconds=N       What one N-second clip costs at each resolution, each rounded up to the cent once.
+  rate      model=id resolution=R    The model's pay-as-you-go price per second at one resolution.
+  sizes     model=id                 The resolutions the model renders, in words: `720p and 1080p`.
   cost      model=id resolution=R seconds=N [rate=with_video] [clips=K]
                                      What one clip of N billed seconds costs, rounded up to the cent
                                      (clips=K: K such clips, each rounded up on its own, as they are billed).
@@ -156,6 +159,22 @@ def render_clip5(model: dict) -> str:
     return joined([f"{usd(clips[r] / 100, 2)} at {res_label(r)}" for r in RES_ORDER if r in clips])
 
 
+def render_clip(model: dict, seconds: str) -> str:
+    """What one clip of `seconds` costs at every resolution the model renders, pay as you go: `$0.98 at 720p and …`."""
+    return joined([f"{render_cost(model, r, seconds)} at {res_label(r)}" for r in resolutions(model)])
+
+
+def render_rate(model: dict, resolution: str) -> str:
+    prices = model["pricing"]["usd_payg_per_second"]
+    if resolution not in prices:
+        raise CatalogError(f"{model['id']}: no price per second at {resolution}")
+    return usd(prices[resolution])
+
+
+def render_sizes(model: dict) -> str:
+    return joined([res_label(r) for r in resolutions(model)])
+
+
 def render_cost(model: dict, resolution: str, seconds: str, rate: str = "", clips: str = "1") -> str:
     """What one clip costs: the price per second times its billed seconds, rounded up to the cent once.
     With `clips`, that many clips of the same length: each is a call of its own, so each is rounded up alone."""
@@ -287,6 +306,12 @@ def render_block(spec: str, catalog: dict, day: str) -> str:
         return render_line(one(params["model"]), params.get("rate", ""))
     if kind == "clip5":
         return render_clip5(one(params["model"]))
+    if kind == "clip":
+        return render_clip(one(params["model"]), params["seconds"])
+    if kind == "rate":
+        return render_rate(one(params["model"]), params["resolution"])
+    if kind == "sizes":
+        return render_sizes(one(params["model"]))
     if kind == "cost":
         return render_cost(one(params["model"]), params["resolution"], params["seconds"], params.get("rate", ""), params.get("clips", "1"))
     if kind == "siblings":
