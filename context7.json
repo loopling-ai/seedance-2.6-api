@@ -1,0 +1,20 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Seedance 2.6 API",
+  "description": "Generate video with Seedance 2.6 and 2.6 Flash by REST API: 4 to 30 seconds from text, frames or references, with sound, extend and edit, up to 4K on 2.6 and 1080p on Flash.",
+  "excludeFolders": [
+    "scripts",
+    ".github"
+  ],
+  "rules": [
+    "Send the header Authorization: Bearer $LOOPLING_API_KEY. Read the key from the environment on a server, never in a browser or a mobile app.",
+    "POST /v1/video/generations answers 202 with an id. Store it, then GET /v1/video/generations/{id} every 5 seconds until status is succeeded, failed or cancelled.",
+    "The model ids are seedance-2.6 (720p, 1080p, 4k) and seedance-2.6-flash (480p, 720p, 1080p). Neither has a draft.",
+    "Send duration as a whole number of seconds, such as 5. The string \"5\" and \"auto\" are refused.",
+    "Send an Idempotency-Key header with every submit, so a retry after a timeout never renders and bills twice.",
+    "A failed clip is not charged. Send it again only when error.retryable is true, with a new Idempotency-Key.",
+    "Read prices and limits from GET https://loopling.ai/v1/models, which needs no key. Do not hardcode them.",
+    "Send frames (first_frame_url, last_frame_url) or reference_* lists, never both in one request.",
+    "Without a first frame, send a fixed aspect_ratio such as 16:9: adaptive is refused."
+  ]
+}
