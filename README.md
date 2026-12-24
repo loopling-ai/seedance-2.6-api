@@ -7,7 +7,9 @@ Seedance 2.6 and 2.6 Flash by REST API: text, frames or references in, an MP4 wi
 
 [Get a key](https://loopling.ai/developers/keys) · [Model page](https://loopling.ai/developers/models/seedance-2.6) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation)
 
-## Price per second
+Every Seedance model in one place, with a guide for each task: [seedance-api](https://github.com/loopling-ai/seedance-api).
+
+## Seedance 2.6 API price per second
 
 <!-- prices:start table models=seedance-2.6,seedance-2.6-flash -->
 | Model | `model` | 480p | 720p | 1080p | 4K | Length |
@@ -289,34 +291,56 @@ The same code as files: [`quickstart.sh`](examples/quickstart.sh), [`quickstart.
 
 ## Questions
 
-**What does the Seedance 2.6 API cost per second?**
+### What is Seedance 2.6?
+
+Seedance 2.6 is ByteDance's video model. It turns text, a first frame, a first and a last frame, or up to 50 references into a clip of 4–30 seconds at up to 4K, with sound on or off. Seedance 2.6 Flash does the same at a lower price, up to 1080p. On the loopling API, its model id is `seedance-2.6`.
+
+### What does the Seedance 2.6 API cost per second?
+
 Pay as you go, Seedance 2.6 costs <!-- prices:start line model=seedance-2.6 -->$0.1945 a second at 720p, $0.4790 at 1080p and $0.7783 at 4K<!-- prices:end -->. Each clip is billed per delivered second, rounded up to the cent once, with audio included.
 
-**Seedance 2.6 Flash or Seedance 2.6?**
-Flash costs <!-- prices:start line model=seedance-2.6-flash -->$0.0384 a second at 480p, $0.0781 at 720p and $0.1571 at 1080p<!-- prices:end --> and takes up to 20 references. Seedance 2.6 takes up to 50. Both render 720p and 1080p; Seedance 2.6 adds 4K, Flash adds 480p. Both run 4–30 s, and extend and edit a clip.
+### What is the lowest Seedance 2.6 API price on loopling?
 
-**How do I get a Seedance 2.6 API key?**
-Sign in at [loopling.ai](https://loopling.ai/developers/keys) with Google or an emailed link, make one top-up, and create a key. No waitlist and no contract. Then send `"model": "seedance-2.6"` to `POST /v1/video/generations`.
+<!-- prices:start below model=seedance-2.6 tier=volume_20k -->29%<!-- prices:end --> below official, from $5,000 of top-ups in the last 30 days. From $1,000 it is <!-- prices:start below model=seedance-2.6 tier=volume_5k -->26%<!-- prices:end -->, and pay as you go <!-- prices:start below model=seedance-2.6 -->23%<!-- prices:end -->. Every size at every rate: [the price table](#seedance-26-api-price-per-second).
 
-**What does a minute of Seedance 2.6 cost?**
-<!-- prices:start cost model=seedance-2.6 resolution=720p seconds=30 clips=2 -->$11.68<!-- prices:end --> at 720p and <!-- prices:start cost model=seedance-2.6 resolution=1080p seconds=30 clips=2 -->$28.74<!-- prices:end --> at 1080p, pay as you go, audio included. On Flash: <!-- prices:start cost model=seedance-2.6-flash resolution=720p seconds=30 clips=2 -->$4.70<!-- prices:end --> and <!-- prices:start cost model=seedance-2.6-flash resolution=1080p seconds=30 clips=2 -->$9.44<!-- prices:end -->. One clip runs up to 30 seconds, so a minute is two clips, each rounded up to the cent.
+### What does a 5-second or 10-second Seedance 2.6 video cost?
 
-**How long can a Seedance 2.6 clip be, and at what resolution?**
-4 to 30 seconds, in whole seconds, at `720p`, `1080p` or `4k` (on Flash `480p`, `720p` or `1080p`), in six fixed aspect ratios from `21:9` to `9:16`, or `adaptive` with a first frame.
-
-**Seedance 2.6 or Seedance 2.5 on the API: what differs?**
-Seedance 2.6 renders <!-- prices:start sizes model=seedance-2.6 -->720p, 1080p and 4K<!-- prices:end -->; Seedance 2.5 renders <!-- prices:start sizes model=seedance-2.5 -->480p, 720p, 1080p and 4K<!-- prices:end -->. Both make clips of 4–30 seconds. Both take up to 50 references in one request (30 images, 10 videos, 10 audio). Both take the same tasks: generate, extend and edit. Seedance 2.5 can render a 480p draft first; Seedance 2.6 has no draft. Per second, pay as you go: at 720p <!-- prices:start rate model=seedance-2.6 resolution=720p -->$0.1945<!-- prices:end --> on Seedance 2.6 and <!-- prices:start rate model=seedance-2.5 resolution=720p -->$0.1779<!-- prices:end --> on Seedance 2.5; at 1080p <!-- prices:start rate model=seedance-2.6 resolution=1080p -->$0.4790<!-- prices:end --> and <!-- prices:start rate model=seedance-2.5 resolution=1080p -->$0.4378<!-- prices:end -->. Both are on the same key, with the same request; Seedance 2.5's examples: [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api).
-
-**What does a 5-second or 10-second Seedance 2.6 video cost?**
 A 5-second clip costs <!-- prices:start clip model=seedance-2.6 seconds=5 -->$0.98 at 720p, $2.40 at 1080p and $3.90 at 4K<!-- prices:end -->. A 10-second clip costs <!-- prices:start clip model=seedance-2.6 seconds=10 -->$1.95 at 720p, $4.79 at 1080p and $7.79 at 4K<!-- prices:end -->. On Seedance 2.6 Flash: <!-- prices:start clip model=seedance-2.6-flash seconds=5 -->$0.20 at 480p, $0.40 at 720p and $0.79 at 1080p<!-- prices:end --> for 5 seconds, <!-- prices:start clip model=seedance-2.6-flash seconds=10 -->$0.39 at 480p, $0.79 at 720p and $1.58 at 1080p<!-- prices:end --> for 10. Pay as you go. Audio included. Each clip's total is rounded up to the cent once.
 
-**Can I call Seedance 2.6 from Python or ComfyUI?**
-Yes. From Python, send `POST /v1/video/generations` with `"model": "seedance-2.6"` and poll the id it returns: the [Python quickstart](#python) above is the whole script, and the [Python guide](https://loopling.ai/developers/docs/python) has more. In ComfyUI, the loopling Video nodes ([comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video)) list `seedance-2.6` and `seedance-2.6-flash` in their model dropdown and run on the same API key.
+### What does a minute of Seedance 2.6 cost?
 
-**Can Seedance 2.6 extend or edit a video?**
+<!-- prices:start cost model=seedance-2.6 resolution=720p seconds=30 clips=2 -->$11.68<!-- prices:end --> at 720p and <!-- prices:start cost model=seedance-2.6 resolution=1080p seconds=30 clips=2 -->$28.74<!-- prices:end --> at 1080p, pay as you go, audio included. On Flash: <!-- prices:start cost model=seedance-2.6-flash resolution=720p seconds=30 clips=2 -->$4.70<!-- prices:end --> and <!-- prices:start cost model=seedance-2.6-flash resolution=1080p seconds=30 clips=2 -->$9.44<!-- prices:end -->. One clip runs up to 30 seconds, so a minute is two clips, each rounded up to the cent.
+
+### What does $10 buy?
+
+About <!-- prices:start buys model=seedance-2.6 usd=10 -->51 seconds at 720p, 20 at 1080p or 12 at 4K<!-- prices:end -->. $10 is the smallest top-up.
+
+### How do I get a Seedance 2.6 API key?
+
+Sign in at [loopling.ai](https://loopling.ai/developers/keys) with Google or an emailed link, make one top-up, and create a key. No waitlist and no contract. Then send `"model": "seedance-2.6"` to `POST /v1/video/generations`. Step by step: [Seedance 2.6 API access](https://loopling.ai/developers/guides/seedance-2.6-api-access).
+
+### Seedance 2.6 Flash or Seedance 2.6?
+
+Flash costs <!-- prices:start line model=seedance-2.6-flash -->$0.0384 a second at 480p, $0.0781 at 720p and $0.1571 at 1080p<!-- prices:end --> and takes up to 20 references. Seedance 2.6 takes up to 50. Both render 720p and 1080p; Seedance 2.6 adds 4K, Flash adds 480p. Both run 4–30 s, and extend and edit a clip.
+
+### Seedance 2.6 or Seedance 2.5 on the API: what differs?
+
+Seedance 2.6 renders <!-- prices:start sizes model=seedance-2.6 -->720p, 1080p and 4K<!-- prices:end -->; Seedance 2.5 renders <!-- prices:start sizes model=seedance-2.5 -->480p, 720p, 1080p and 4K<!-- prices:end -->. Both make clips of 4–30 seconds. Both take up to 50 references in one request (30 images, 10 videos, 10 audio). Both take the same tasks: generate, extend and edit. Seedance 2.5 can render a 480p draft first; Seedance 2.6 has no draft. Per second, pay as you go: at 720p <!-- prices:start rate model=seedance-2.6 resolution=720p -->$0.1945<!-- prices:end --> on Seedance 2.6 and <!-- prices:start rate model=seedance-2.5 resolution=720p -->$0.1779<!-- prices:end --> on Seedance 2.5; at 1080p <!-- prices:start rate model=seedance-2.6 resolution=1080p -->$0.4790<!-- prices:end --> and <!-- prices:start rate model=seedance-2.5 resolution=1080p -->$0.4378<!-- prices:end -->. Both are on the same key, with the same request; Seedance 2.5's examples: [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api).
+
+### How long can a Seedance 2.6 clip be, and at what resolution?
+
+4 to 30 seconds, in whole seconds, at `720p`, `1080p` or `4k` (on Flash `480p`, `720p` or `1080p`), in six fixed aspect ratios from `21:9` to `9:16`, or `adaptive` with a first frame.
+
+### Can Seedance 2.6 extend or edit a video?
+
 Yes, both models: send the clip as `video_url` with `"task": "extend"` or `"task": "edit"` and a prompt. [Extend a clip, in Python](#extend-a-clip-in-python).
 
-**How do I turn an image into a video in Python?**
+### Can I call Seedance 2.6 from Python or ComfyUI?
+
+Yes. From Python, send `POST /v1/video/generations` with `"model": "seedance-2.6"` and poll the id it returns: the [Python quickstart](#python) above is the whole script, and the [Python guide](https://loopling.ai/developers/docs/python) has more. In ComfyUI, the loopling Video nodes ([comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video)) list `seedance-2.6` and `seedance-2.6-flash` in their model dropdown and run on the same API key.
+
+### How do I turn an image into a video in Python?
+
 POST the image's public URL as `first_frame_url`, with `model` and `prompt`, then poll the generation as in the quickstart. It costs the same as text-to-video: [Image to video in Python](#image-to-video-in-python).
 
 ## What you don't pay for
@@ -337,13 +361,13 @@ Clips carry no watermark and are kept until you delete them.
 | Muse Video 2 | `muse-video-2` | $0.0616 at 720p | 4–30 s | [muse-video-2-api](https://github.com/loopling-ai/muse-video-2-api) |
 | Kling 4.5 | `kling-4.5` | $0.0377 at 480p | 3–45 s | [kling-4.5-api](https://github.com/loopling-ai/kling-4.5-api) |
 | Kling 4.0 | `kling-4.0` | $0.1208 at 720p | 4–30 s | [kling-4.0-api](https://github.com/loopling-ai/kling-4.0-api) |
-| Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| Seedance 2.0 Mini | `seedance-2.0-mini` | $0.0270 at 480p | 4–15 s | [seedance-api](https://github.com/loopling-ai/seedance-api) |
 | HappyWan | `happywan` | $0.0385 at 480p | 2–45 s | [happywan-api](https://github.com/loopling-ai/happywan-api) |
 | MAGI-2 | `magi-2` | $0.0616 at 1080p | 4–30 s | [magi-2-api](https://github.com/loopling-ai/magi-2-api) |
 | Seedance 2.5 Flash | `seedance-2.5-flash` | $0.0517 at 480p | 4–30 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
 | Seedance 2.5 | `seedance-2.5` | $0.0791 at 480p | 4–30 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
-| Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
-| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 at 480p | 4–15 s | [seedance-2.5-api](https://github.com/loopling-ai/seedance-2.5-api) |
+| Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-api](https://github.com/loopling-ai/seedance-api) |
+| Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0433 at 480p | 4–15 s | [seedance-api](https://github.com/loopling-ai/seedance-api) |
 
 All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from one brief, on the same key: [Studio 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 24, 2026.
 <!-- prices:end -->
