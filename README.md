@@ -345,6 +345,27 @@ Yes. From Python, send `POST /v1/video/generations` with `"model": "seedance-2.6
 
 POST the image's public URL as `first_frame_url`, with `model` and `prompt`, then poll the generation as in the quickstart. It costs the same as text-to-video: [Image to video in Python](#image-to-video-in-python).
 
+### Can I use my OpenAI SDK or OpenRouter code with Seedance 2.6?
+
+Yes. Change three lines: the address, the key and the model.
+
+```python
+import os
+
+from openai import OpenAI
+
+client = OpenAI(base_url="https://loopling.ai/v1", api_key=os.environ["LOOPLING_API_KEY"])
+video = client.videos.create_and_poll(
+    model="seedance-2.6",
+    prompt="A paper lantern drifting over a night harbour, slow dolly in",
+    seconds="8",
+    size="1280x720",
+)
+client.videos.download_content(video.id).write_to_file("lantern.mp4")
+```
+
+As pasted: 8 seconds at 720p, <!-- prices:start cost model=seedance-2.6 resolution=720p seconds=8 -->$1.56<!-- prices:end -->. Code for OpenRouter keeps its request: send it to `https://loopling.ai/v1/videos` with `"model": "seedance-2.6"`. Both, step by step: [openai-compatible-video-api](https://github.com/loopling-ai/openai-compatible-video-api).
+
 ## What you don't pay for
 
 - A failed generation. It reads `failed` with `ink_charged: 0`.
