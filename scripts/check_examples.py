@@ -113,7 +113,7 @@ def is_placeholder(link: str) -> bool:
 
 def is_api_call(link: str) -> bool:
     parts = urllib.parse.urlsplit(link)
-    return parts.path == "/v1" or parts.path.startswith("/v1/")
+    return parts.path in ("/v1", "/api/v3") or parts.path.startswith(("/v1/", "/api/v3/"))
 
 
 def kind_of_bytes(head: bytes) -> str:
