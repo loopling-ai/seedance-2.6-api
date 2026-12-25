@@ -43,6 +43,8 @@ Seedance 2.6, US dollars per second. Rates by what the account paid in top-ups i
 Seedance 2.6 Flash, US dollars per second. Rates by what the account paid in top-ups in the 30 days before each request, applied from the next request and stepping back when the sum falls under a line. From $20,000 a month: custom pricing, quoted in writing by email. From [`/v1/models`](https://loopling.ai/v1/models), read on December 24, 2026.
 <!-- prices:end -->
 
+What a video costs at each length, and how the official token price turns into a price per second: [Seedance 2.6 API pricing](https://loopling.ai/developers/guides/seedance-2.6-api-pricing).
+
 The live list, no key needed:
 
 ```bash
