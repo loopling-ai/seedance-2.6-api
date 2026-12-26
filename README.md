@@ -81,6 +81,19 @@ Every model's limits: [Models & pricing](https://loopling.ai/developers/docs/mod
 
 ## Quickstart
 
+### Seedance 2.6 in Claude Code, Codex and Cursor
+
+Add our MCP server, sign in with your browser, and ask for a clip in the chat, from words or from your own picture. You need no API key, only one top-up, from $10.
+
+```bash
+claude mcp add --transport http --scope user loopling https://loopling.ai/mcp  # Claude Code
+codex mcp add loopling --url https://loopling.ai/mcp  # Codex
+```
+
+Cursor, Gemini CLI, Claude's chat, and how to set what each may spend: [video generation MCP server](https://github.com/loopling-ai/video-generation-mcp).
+
+### Seedance 2.6 from your own code
+
 You need a loopling account with one completed top-up, then a key from [API keys](https://loopling.ai/developers/keys). Set it as `LOOPLING_API_KEY`.
 
 As pasted, each quickstart makes one 4-second clip at 720p: <!-- prices:start cost model=seedance-2.6 resolution=720p seconds=4 -->$0.78<!-- prices:end -->. Change `model` to `seedance-2.6-flash` and the same clip costs <!-- prices:start cost model=seedance-2.6-flash resolution=720p seconds=4 -->$0.32<!-- prices:end -->.
