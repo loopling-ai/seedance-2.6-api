@@ -1,6 +1,6 @@
 # Seedance 2.6 API
 
-Seedance 2.6 costs <!-- prices:start line model=seedance-2.6 -->$0.1690 a second at 720p, $0.4790 at 1080p and $0.7783 at 4K<!-- prices:end -->, audio included. Seedance 2.6 Flash costs <!-- prices:start line model=seedance-2.6-flash -->$0.0384 a second at 480p, $0.0781 at 720p and $0.1571 at 1080p<!-- prices:end -->. That is <!-- prices:start below model=seedance-2.6 -->23% to 33%<!-- prices:end --> below the official price on Seedance 2.6 and <!-- prices:start below model=seedance-2.6-flash -->23%<!-- prices:end --> on Flash.
+loopling sells the Seedance 2.6 API pay as you go, with no subscription: <!-- prices:start line model=seedance-2.6 -->$0.1690 a second at 720p, $0.4790 at 1080p and $0.7783 at 4K<!-- prices:end -->, audio included. Seedance 2.6 Flash costs <!-- prices:start line model=seedance-2.6-flash -->$0.0384 a second at 480p, $0.0781 at 720p and $0.1571 at 1080p<!-- prices:end -->. That is <!-- prices:start below model=seedance-2.6 -->23% to 33%<!-- prices:end --> below the official price on Seedance 2.6 and <!-- prices:start below model=seedance-2.6-flash -->23%<!-- prices:end --> on Flash.
 
 **Same model. Less per second.**
 Seedance 2.6 and 2.6 Flash by REST API: text, frames or references in, an MP4 with sound out, at up to 4K on 2.6 and 1080p on Flash. One key, three calls.
