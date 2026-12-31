@@ -3,7 +3,7 @@
 loopling sells the Seedance 2.6 API pay as you go, with no subscription: <!-- prices:start line model=seedance-2.6 -->$0.1690 a second at 720p, $0.4790 at 1080p and $0.7783 at 4K<!-- prices:end -->, audio included. Seedance 2.6 Flash costs <!-- prices:start line model=seedance-2.6-flash -->$0.0384 a second at 480p, $0.0781 at 720p and $0.1571 at 1080p<!-- prices:end -->. That is <!-- prices:start below model=seedance-2.6 -->23% to 33%<!-- prices:end --> below the official price on Seedance 2.6 and <!-- prices:start below model=seedance-2.6-flash -->23%<!-- prices:end --> on Flash.
 
 **Same model. Less per second.**
-Seedance 2.6 and 2.6 Flash by REST API: text, frames or references in, an MP4 with sound out, at up to 4K on 2.6 and 1080p on Flash. One key, three calls.
+By REST API: text, frames or references in, an MP4 with sound out, at up to 4K on 2.6 and 1080p on Flash. One key, three calls.
 
 [Get a key](https://loopling.ai/developers/keys) · [Model page](https://loopling.ai/developers/models/seedance-2.6) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/create-video-generation)
 
@@ -316,7 +316,7 @@ About <!-- prices:start buys model=seedance-2.6 usd=10 -->59 seconds at 720p, 20
 
 ### How do I get a Seedance 2.6 API key?
 
-Sign in at [loopling.ai](https://loopling.ai/developers/keys) with Google or an emailed link, make one top-up, and create a key. No waitlist and no contract. Then send `"model": "seedance-2.6"` to `POST /v1/video/generations`. Step by step: [Seedance 2.6 API access](https://loopling.ai/developers/guides/seedance-2.6-api-access).
+Sign in at [loopling.ai](https://loopling.ai/developers/keys) with Google or an emailed link, make one top-up, from $10, and create a key: no waitlist and no contract. Seedance 2.6 then costs <!-- prices:start line model=seedance-2.6 -->$0.1690 a second at 720p, $0.4790 at 1080p and $0.7783 at 4K<!-- prices:end -->, pay as you go. Send `"model": "seedance-2.6"` to `POST /v1/video/generations`. Step by step: [Seedance 2.6 API access](https://loopling.ai/developers/guides/seedance-2.6-api-access).
 
 ### Seedance 2.6 Flash or Seedance 2.6?
 
