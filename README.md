@@ -9,7 +9,7 @@ Seedance 2.6 and 2.6 Flash by REST API: text, frames or references in, an MP4 wi
 
 Every Seedance model in one place, with a guide for each task: [seedance-api](https://github.com/loopling-ai/seedance-api).
 
-## Seedance 2.6 API price per second
+## Seedance 2.6 API pricing per second
 
 <!-- prices:start official models=seedance-2.6,seedance-2.6-flash -->
 | Model | Resolution | Official price | loopling | Below official |
@@ -27,7 +27,7 @@ US dollars per second of video, audio included. Ours from [`/v1/models`](https:/
 A 5-second Seedance 2.6 clip: <!-- prices:start clip5 model=seedance-2.6 -->$0.85 at 720p, $2.40 at 1080p and $3.90 at 4K<!-- prices:end -->. On Seedance 2.6 Flash: <!-- prices:start clip5 model=seedance-2.6-flash -->$0.20 at 480p, $0.40 at 720p and $0.79 at 1080p<!-- prices:end -->.
 Text-to-video and image-to-video cost the same. With a reference video, a clip bills at <!-- prices:start line model=seedance-2.6 rate=with_video -->$0.1164 a second at 720p, $0.2881 at 1080p and $0.4790 at 4K<!-- prices:end --> on Seedance 2.6 and <!-- prices:start line model=seedance-2.6-flash rate=with_video -->$0.0236 a second at 480p, $0.0465 at 720p and $0.0935 at 1080p<!-- prices:end --> on Flash, for the clip's seconds plus the reference's: [how a clip is billed](https://loopling.ai/developers/docs/models#sec-billing).
 
-What a video costs at each length, and how the official token price turns into a price per second: [Seedance 2.6 API pricing](https://loopling.ai/developers/guides/seedance-2.6-api-pricing).
+What a video costs at each length, and how the official token price turns into a price per second: [Seedance 2.6 API pricing](https://loopling.ai/developers/guides/seedance-2.6-api-pricing). As tables, with reference videos and extends: [docs/pricing.md](docs/pricing.md).
 
 The live list, no key needed:
 
@@ -300,7 +300,7 @@ Seedance 2.6 costs <!-- prices:start line model=seedance-2.6 -->$0.1690 a second
 
 ### How much below the official price is Seedance 2.6 on loopling?
 
-<!-- prices:start below model=seedance-2.6 -->23% to 33%<!-- prices:end --> on Seedance 2.6 and <!-- prices:start below model=seedance-2.6-flash -->23%<!-- prices:end --> on Seedance 2.6 Flash: [both prices side by side](#seedance-26-api-price-per-second).
+<!-- prices:start below model=seedance-2.6 -->23% to 33%<!-- prices:end --> on Seedance 2.6 and <!-- prices:start below model=seedance-2.6-flash -->23%<!-- prices:end --> on Seedance 2.6 Flash: [both prices side by side](#seedance-26-api-pricing-per-second).
 
 ### What does a 5-second or 10-second Seedance 2.6 video cost?
 
