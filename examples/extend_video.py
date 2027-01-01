@@ -1,9 +1,8 @@
 """Extend a clip on Seedance 2.6 Flash. Needs LOOPLING_API_KEY and the requests package.
 
-video_url is the clip to continue: a public http(s) link to an MP4 or MOV, at least 2 seconds long.
-The result is the new seconds only (here 4), picking up where the source ends.
-An extend bills its new seconds plus the source's last 2 seconds, counted as at least two thirds of the
-new seconds, at the with-reference rate.
+video_url is the clip to continue: a public http(s) link to an MP4 or MOV of any length, up to 200 MB.
+The result is the new seconds only (here 4), and it opens on the source's last frame.
+An extend bills its new seconds alone, at the price of any clip.
 For an edit, send "task": "edit" and say what to change: the result keeps the source's length.
 The clip here is a 4-second one we host: put your own link in its place.
 """
@@ -29,9 +28,13 @@ res = requests.post(
 )
 res.raise_for_status()
 generation_id = res.json()["id"]
+print("Submitted", generation_id)
 
 while True:
     poll = requests.get(f"{API}/{generation_id}", headers=HEADERS)
+    if poll.status_code >= 429:  # on a 429 or a 5xx, read again
+        time.sleep(5)
+        continue
     poll.raise_for_status()
     gen = poll.json()
     if gen["status"] == "succeeded":

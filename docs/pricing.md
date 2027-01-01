@@ -15,7 +15,7 @@ loopling sells the Seedance 2.6 API pay as you go, with no subscription: <!-- pr
 | 20 s | $3.38 | $9.58 | $15.57 |
 | 30 s | $5.07 | $14.37 | $23.35 |
 
-Seedance 2.6, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 31, 2026.
+Seedance 2.6, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on January 1, 2027.
 <!-- prices:end -->
 
 <!-- prices:start ladder model=seedance-2.6-flash seconds=4,5,8,10,15,20,30 -->
@@ -29,7 +29,7 @@ Seedance 2.6, audio included. From [`/v1/models`](https://loopling.ai/v1/models)
 | 20 s | $0.77 | $1.57 | $3.15 |
 | 30 s | $1.16 | $2.35 | $4.72 |
 
-Seedance 2.6 Flash, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on December 31, 2026.
+Seedance 2.6 Flash, audio included. From [`/v1/models`](https://loopling.ai/v1/models), read on January 1, 2027.
 <!-- prices:end -->
 
 Text, frames, reference images and sounds all cost this. A failed clip costs nothing.
@@ -46,21 +46,21 @@ Text, frames, reference images and sounds all cost this. A failed clip costs not
 | Seedance 2.6 Flash | 720p | $0.1015 | $0.0781 | 23% |
 | Seedance 2.6 Flash | 1080p | $0.2041 | $0.1571 | 23% |
 
-US dollars per second of video, audio included. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on December 31, 2026; the official prices from the makers' own pages, read December 27, 2026.
+US dollars per second of video, audio included. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on January 1, 2027; the official prices from the makers' own pages.
 <!-- prices:end -->
 
 ## With a reference video, an extend or an edit
 
-A video you send is billed too, and every second of that clip bills at a lower rate: <!-- prices:start line model=seedance-2.6 rate=with_video -->$0.1164 a second at 720p, $0.2881 at 1080p and $0.4790 at 4K<!-- prices:end --> on Seedance 2.6, <!-- prices:start line model=seedance-2.6-flash rate=with_video -->$0.0236 a second at 480p, $0.0465 at 720p and $0.0935 at 1080p<!-- prices:end --> on 2.6 Flash.
+A video you send as a reference, or to edit, is billed too, and every second of that clip bills at a lower rate: <!-- prices:start line model=seedance-2.6 rate=with_video -->$0.1164 a second at 720p, $0.2881 at 1080p and $0.4790 at 4K<!-- prices:end --> on Seedance 2.6, <!-- prices:start line model=seedance-2.6-flash rate=with_video -->$0.0236 a second at 480p, $0.0465 at 720p and $0.0935 at 1080p<!-- prices:end --> on 2.6 Flash.
 
 | At 720p on Seedance 2.6 | Seconds billed | Price |
 | --- | --- | ---: |
 | 5 s with a 10 s reference video | 5 + 10 | <!-- prices:start cost model=seedance-2.6 resolution=720p seconds=15 rate=with_video -->$1.75<!-- prices:end --> |
 | 10 s with a 3 s reference video | 10 + 7 | <!-- prices:start cost model=seedance-2.6 resolution=720p seconds=17 rate=with_video -->$1.98<!-- prices:end --> |
-| Extend by 5 s | 5 + 4 | <!-- prices:start cost model=seedance-2.6 resolution=720p seconds=9 rate=with_video -->$1.05<!-- prices:end --> |
+| Extend by 5 s | 5 | <!-- prices:start cost model=seedance-2.6 resolution=720p seconds=5 -->$0.85<!-- prices:end --> |
 | Edit a 6 s clip | 6 + 6 | <!-- prices:start cost model=seedance-2.6 resolution=720p seconds=12 rate=with_video -->$1.40<!-- prices:end --> |
 
-A reference video counts for at least two thirds of the clip, rounded up to a whole second. An extend sends the source's last 2 seconds alone, counted the same way. An edit bills the source's seconds and the result's.
+A reference video counts for at least two thirds of the clip, rounded up to a whole second. An edit bills the source's seconds and the result's. An extend bills its new seconds alone, at the price of any clip, however long the source is.
 
 ## What a budget buys
 
@@ -70,7 +70,7 @@ A reference video counts for at least two thirds of the clip, rounded up to a wh
 | Seedance 2.6 | – | 591 s | 208 s | 128 s |
 | Seedance 2.6 Flash | 2,604 s | 1,280 s | 636 s | – |
 
-Whole seconds of video $100 buys. From [`/v1/models`](https://loopling.ai/v1/models), read on December 31, 2026.
+Whole seconds of video $100 buys. From [`/v1/models`](https://loopling.ai/v1/models), read on January 1, 2027.
 <!-- prices:end -->
 
 ## Read the price in code
